@@ -1,0 +1,65 @@
+# ============================================================
+# DE10-Nano Pin Assignments — RV32IMC SoC
+# Target: Intel Cyclone V 5CSEBA6U23I7
+# Import into Quartus: Assignments → Import Assignments
+# ============================================================
+
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSEBA6U23I7
+set_global_assignment -name TOP_LEVEL_ENTITY riscv_imc_soc
+
+# ---- Clock ----
+set_location_assignment PIN_V11  -to FPGA_CLK1_50
+
+# ---- LEDs (LED[0] = rightmost) ----
+set_location_assignment PIN_W15  -to LED[0]
+set_location_assignment PIN_AA24 -to LED[1]
+set_location_assignment PIN_V16  -to LED[2]
+set_location_assignment PIN_V15  -to LED[3]
+set_location_assignment PIN_AF26 -to LED[4]
+set_location_assignment PIN_AE26 -to LED[5]
+set_location_assignment PIN_Y16  -to LED[6]
+set_location_assignment PIN_AA23 -to LED[7]
+
+# ---- Slide Switches ----
+set_location_assignment PIN_Y24  -to SW[0]
+set_location_assignment PIN_W24  -to SW[1]
+set_location_assignment PIN_W21  -to SW[2]
+set_location_assignment PIN_W20  -to SW[3]
+set_location_assignment PIN_AA22 -to SW[4]
+set_location_assignment PIN_AA21 -to SW[5]
+set_location_assignment PIN_AA20 -to SW[6]
+set_location_assignment PIN_AB20 -to SW[7]
+set_location_assignment PIN_AB19 -to SW[8]
+set_location_assignment PIN_Y19  -to SW[9]
+
+# ---- Push Buttons (active-low) ----
+set_location_assignment PIN_AH17 -to KEY[0]
+set_location_assignment PIN_AH16 -to KEY[1]
+
+# ---- UART (via Arduino header / FTDI) ----
+# GPIO_0[0] = TX  (Arduino D1 / FTDI RX)
+# GPIO_0[1] = RX  (Arduino D0 / FTDI TX)
+set_location_assignment PIN_AB17 -to UART_TX
+set_location_assignment PIN_AA17 -to UART_RX
+
+# ---- GPIO_0 (Arduino Digital Header) ----
+set_location_assignment PIN_AB17 -to GPIO_0[0]
+set_location_assignment PIN_AA17 -to GPIO_0[1]
+set_location_assignment PIN_AB21 -to GPIO_0[2]
+set_location_assignment PIN_AB20 -to GPIO_0[3]
+set_location_assignment PIN_AB19 -to GPIO_0[4]
+set_location_assignment PIN_Y19  -to GPIO_0[5]
+set_location_assignment PIN_AA19 -to GPIO_0[6]
+set_location_assignment PIN_AE25 -to GPIO_0[7]
+
+# ---- I/O Standards ----
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[*]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[*]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[*]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_TX
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UART_RX
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO_0[*]
+
+# ---- Timing Constraints ----
+set_time_quest_script_file "de10_nano.sdc"
