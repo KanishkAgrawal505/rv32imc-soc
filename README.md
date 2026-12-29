@@ -2,7 +2,6 @@
 
 Single-cycle RISC-V processor in Verilog, built as a B.Tech college project at SGSITS Indore.
 
-Team: Adityaraj Panchal, Harshit Rathi, Kanishk Agrawal, Manas Kolte.
 
 ## Layout
 - `minor/`: RV32I single-cycle CPU and testbench
